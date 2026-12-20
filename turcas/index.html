@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiziFlix | Novelas Turcas</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100d13;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  overflow: hidden;
+  padding-bottom: 35px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: #e6bd70;
+  letter-spacing: -1px;
+}
+
+.online {
+  font-size: 10px;
+  color: #65e6a1;
+  border: 1px solid #65e6a1;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 22px 25px;
+  background:
+    radial-gradient(ellipse at top, #493044 0%, #100d13 75%);
+}
+
+.tag {
+  color: #e6bd70;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 35px;
+  line-height: 1.15;
+  margin: 17px 0;
+}
+
+.hero h1 span {
+  color: #e6bd70;
+}
+
+.hero p {
+  color: #c1b8c4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.price {
+  margin: 25px 0 8px;
+  font-size: 37px;
+  font-weight: 900;
+  color: #e6bd70;
+}
+
+.price small {
+  font-size: 14px;
+  color: #fff;
+  font-weight: normal;
+}
+
+.trial {
+  display: inline-block;
+  background: #263e31;
+  color: #75e7a4;
+  font-size: 11px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #f0d18b, #bc8740);
+  color: #20150d;
+  padding: 17px;
+  text-align: center;
+  border-radius: 9px;
+  font-weight: 900;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 5px 20px #d2a45630;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 19px;
+  margin: 28px 0 16px;
+}
+
+.subtitle span {
+  color: #e6bd70;
+}
+
+.carousel {
+  overflow: hidden;
+  width: 100%;
+  margin: 13px 0;
+}
+
+.track {
+  display: flex;
+  gap: 11px;
+  width: max-content;
+  animation: moveLeft 35s linear infinite;
+}
+
+.track.right {
+  animation: moveRight 35s linear infinite;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}
+
+.poster {
+  width: 112px;
+  height: 155px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #302431;
+  border: 1px solid #ffffff20;
+}
+
+@keyframes moveLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes moveRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.features {
+  margin: 30px 18px;
+  padding: 22px 18px;
+  background: linear-gradient(145deg, #251b29, #19131e);
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+}
+
+.features h2 {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 22px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 17px 0;
+}
+
+.feature-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #443342;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.feature strong {
+  font-size: 13px;
+}
+
+.feature p {
+  font-size: 11px;
+  color: #bcb2c0;
+  margin-top: 4px;
+}
+
+.offer {
+  margin: 25px 18px;
+  padding: 25px 18px;
+  text-align: center;
+  background: linear-gradient(145deg, #372536, #1d1620);
+  border-radius: 14px;
+  border: 1px solid #b98b4c55;
+}
+
+.offer h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.offer p {
+  color: #c5b9c8;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.faq {
+  padding: 10px 19px;
+}
+
+.faq h2 {
+  text-align: center;
+  margin: 15px 0 20px;
+  font-size: 21px;
+}
+
+details {
+  background: #211a25;
+  border: 1px solid #ffffff0d;
+  border-radius: 9px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+summary {
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::after {
+  content: "+";
+  float: right;
+  color: #e6bd70;
+  font-size: 18px;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  color: #c3b8c7;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #817784;
+  font-size: 10px;
+  padding: 25px 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+  <div class="logo">DiziFlix.</div>
+  <div class="online">● DISPONÍVEL 24H</div>
+</header>
+
+<section class="hero">
+  <div class="tag">SEU UNIVERSO DE NOVELAS TURCAS</div>
+
+  <h1>
+    Histórias que vão<br>
+    <span>conquistar você.</span>
+  </h1>
+
+  <p>
+    As melhores novelas turcas em um só lugar.
+    Prepare-se para viver emoções inesquecíveis!
+  </p>
+
+  <div class="price">
+    R$ 30<small>,00 / mês</small>
+  </div>
+
+  <div class="trial">✦ Experimente gratuitamente</div>
+
+  <a href="#assinatura" class="btn">
+    QUERO EXPERIMENTAR AGORA →
+  </a>
+</section>
+
+<h2 class="subtitle">
+  Suas histórias <span>favoritas</span>
+</h2>
+
+<!-- PRIMEIRO CARROSSEL: ESQUERDA -->
+
+<div class="carousel">
+<div class="track" id="track1"></div>
+</div>
+
+<!-- SEGUNDO CARROSSEL: DIREITA -->
+
+<div class="carousel">
+<div class="track right" id="track2"></div>
+</div>
+
+<section class="features">
+  <h2>Uma experiência completa</h2>
+
+  <div class="feature">
+    <div class="feature-icon">🎬</div>
+    <div>
+      <strong>Acesso ilimitado</strong>
+      <p>Assista quando e onde quiser.</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">🎁</div>
+    <div>
+      <strong>Teste gratuito</strong>
+      <p>Conheça nossa plataforma antes de assinar.</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">💬</div>
+    <div>
+      <strong>Suporte 24 horas</strong>
+      <p>Conte com nossa equipe sempre que precisar.</p>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">📱</div>
+    <div>
+      <strong>Praticidade para assistir</strong>
+      <p>Acesse sua programação com facilidade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="assinatura">
+  <h2>Chegou a sua vez!</h2>
+  <p>
+    Entre no universo das novelas turcas e
+    descubra histórias que prendem sua atenção
+    do primeiro ao último episódio.
+  </p>
+
+  <a href="https://wa.me/SEUNUMERO"
+     class="btn">
+    COMEÇAR MEU TESTE GRATUITO →
+  </a>
+
+  <p style="margin:13px 0 0;font-size:10px">
+    Assinatura mensal por R$ 30,00.
+  </p>
+</section>
+
+<section class="faq">
+  <h2>Perguntas frequentes</h2>
+
+  <details>
+    <summary>Quanto custa a assinatura?</summary>
+    <p>A assinatura mensal custa R$ 30,00.</p>
+  </details>
+
+  <details>
+    <summary>Posso experimentar gratuitamente?</summary>
+    <p>Sim! Entre em contato para conhecer as condições do teste gratuito.</p>
+  </details>
+
+  <details>
+    <summary>Posso assistir quando quiser?</summary>
+    <p>Sim, você tem acesso ilimitado ao conteúdo disponível na plataforma.</p>
+  </details>
+
+  <details>
+    <summary>Como faço para assinar?</summary>
+    <p>Clique em um dos botões de assinatura e fale com nossa equipe.</p>
+  </details>
+
+  <details>
+    <summary>Existe suporte ao cliente?</summary>
+    <p>Sim! Nossa equipe oferece atendimento 24 horas.</p>
+  </details>
+</section>
+
+<footer>
+  DiziFlix © 2026 — Todos os direitos reservados.
+</footer>
+
+</div>
+
+<script>
+const posters = [
+  {
+    name: "Yargi",
+    img: "https://image.tmdb.org/t/p/w342/6U6w7z1z8Q9b1Q7F6Q7x8x5Q7x.jpg"
+  },
+  {
+    name: "Kizilcik Serbeti",
+    img: "https://image.tmdb.org/t/p/w342/placeholder.jpg"
+  },
+  {
+    name: "Bahar",
+    img: "https://image.tmdb.org/t/p/w342/placeholder.jpg"
+  },
+  {
+    name: "Uzak Sehir",
+    img: "https://image.tmdb.org/t/p/w342/placeholder.jpg"
+  },
+  {
+    name: "Yali Capkini",
+    img: "https://image.tmdb.org/t/p/w342/placeholder.jpg"
+  },
+  {
+    name: "Siyah Kalp",
+    img: "https://image.tmdb.org/t/p/w342/placeholder.jpg"
+  }
+];
+
+function createCarousel(id, reverse = false) {
+  const track = document.getElementById(id);
+
+  // Repetição das imagens para movimento contínuo
+  const items = [...posters, ...posters];
+
+  items.forEach((poster) => {
+    const img = document.createElement("img");
+    img.className = "poster";
+    img.src = poster.img;
+    img.alt = poster.name;
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.style.background =
+        "linear-gradient(145deg,#57394f,#17121d)";
+      img.style.objectFit = "contain";
+    };
+
+    track.appendChild(img);
+  });
+}
+
+createCarousel("track1");
+createCarousel("track2", true);
+</script>
+
+</body>
+</html>
